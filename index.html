@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Katalog, Kategori, Rating & Kontak</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand">
+            <a href="index.html" class="logo">TechStore</a>
+            <span class="tagline">Toko Gadget & Aksesori</span>
+        </div>
+        <nav class="nav-actions">
+            <a href="#katalog" class="nav-link">Produk</a>
+            <a href="#kontak" class="nav-link">Kontak</a>
+            <a href="admin/index.html" class="nav-link">Admin</a>
+            <button type="button" id="orders-btn" class="secondary-btn">Pesanan</button>
+            <button type="button" id="cart-btn" class="primary-btn">
+                Keranjang (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <div>
+                <h1>Belanja Perangkat Teknologi Terpercaya</h1>
+                <p>Jelajahi kategori produk, cek rating ulasan pembeli, berikan penilaian produk, dan hubungi tim layanan kami kapan saja.</p>
+            </div>
+            <div class="search-box">
+                <input type="search" id="search-input" placeholder="Cari produk, kategori, atau fitur...">
+            </div>
+        </div>
+    </section>
+
+    <main id="katalog" class="container">
+        <div class="toolbar">
+            <div class="filter-group">
+                <div id="category-filters" class="category-list">
+                    <button type="button" class="filter-btn active" data-category="Semua">Semua</button>
+                </div>
+                <select id="category-select" class="select-filter" aria-label="Pilih Kategori Produk">
+                    <option value="Semua">Semua Kategori</option>
+                </select>
+            </div>
+            <span id="product-count" class="muted-text">Memuat produk...</span>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+        <div id="empty-state" class="empty-box hidden">Produk tidak ditemukan pada kategori atau kata kunci tersebut.</div>
+    </main>
+
+    <!-- Seksi Kontak -->
+    <section id="kontak" class="contact-section">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <span class="badge">Hubungi Kami</span>
+                <h2>Kontak & Layanan Pelanggan</h2>
+                <p class="muted-text">Punya pertanyaan seputar stok produk, spesifikasi, garansi, atau pesanan Anda? Kirimkan pesan langsung ke tim kami.</p>
+
+                <ul class="contact-details">
+                    <li><strong>Alamat Toko:</strong> Jl. Pandanaran No. 120, Semarang, Jawa Tengah</li>
+                    <li><strong>Email:</strong> halo@techstore-demo.id</li>
+                    <li><strong>WhatsApp / Telepon:</strong> +62 812-3456-7890</li>
+                    <li><strong>Jam Operasional:</strong> Senin – Sabtu, 09.00 – 20.00 WIB</li>
+                </ul>
+            </div>
+
+            <form id="contact-form" class="panel form-stack">
+                <h3>Kirim Pesan</h3>
+                <label for="contact-name">Nama Lengkap</label>
+                <input type="text" id="contact-name" placeholder="Nama Anda" required>
+
+                <label for="contact-email">Alamat Email</label>
+                <input type="email" id="contact-email" placeholder="nama@email.com" required>
+
+                <label for="contact-subject">Subjek</label>
+                <input type="text" id="contact-subject" placeholder="Contoh: Tanya stok Laptop Ultrabook Pro 14" required>
+
+                <label for="contact-message">Pesan</label>
+                <textarea id="contact-message" rows="4" placeholder="Tuliskan pertanyaan atau pesan Anda..." required></textarea>
+
+                <button type="submit" class="primary-btn">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 TechStore. Seluruh hak cipta dilindungi.</span>
+            <a href="#kontak">Pusat Bantuan & Kontak</a>
+        </div>
+    </footer>
+
+    <!-- Modal Detail & Rating Produk -->
+    <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content modal-lg">
+            <button type="button" id="close-detail" class="close-btn" aria-label="Tutup">×</button>
+            <div id="detail-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal Keranjang & Checkout -->
+    <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button type="button" id="close-cart" class="close-btn" aria-label="Tutup">×</button>
+            <h2>Keranjang Belanja</h2>
+            <ul id="cart-items" class="cart-list"></ul>
+
+            <div class="summary-box">
+                <span>Total Pembayaran</span>
+                <strong id="cart-total">Rp 0</strong>
+            </div>
+
+            <hr class="divider">
+
+            <h3>Formulir Checkout</h3>
+            <form id="checkout-form" class="form-stack">
+                <label for="buyer-name">Nama Lengkap</label>
+                <input type="text" id="buyer-name" placeholder="Contoh: Rina Wijaya" required>
+
+                <label for="buyer-phone">Nomor WhatsApp / HP</label>
+                <input type="tel" id="buyer-phone" placeholder="Contoh: 081234567890" required>
+
+                <label for="buyer-address">Alamat Pengiriman</label>
+                <textarea id="buyer-address" rows="3" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota" required></textarea>
+
+                <label for="payment-method">Metode Pembayaran</label>
+                <select id="payment-method">
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                </select>
+
+                <button type="submit" id="submit-order-btn" class="success-btn">Buat Pesanan Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Riwayat Pesanan -->
+    <div id="orders-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content modal-lg">
+            <button type="button" id="close-orders" class="close-btn" aria-label="Tutup">×</button>
+            <h2>Riwayat Pesanan</h2>
+            <div id="orders-list" class="orders-container"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
